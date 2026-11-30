@@ -66,21 +66,24 @@ account budget; the App has its own.
 An App installation token is accepted by the MCP endpoint as a bearer — but it
 expires after an hour, so it cannot live in a static header.
 
-**Solution: a loopback proxy that mints per request.** `deploy/rtp-mcp/proxy.py`
-listens on `127.0.0.1:8791`, and for every request:
+**Solution: a loopback proxy that refreshes the App token.**
+`deploy/rtp-mcp/proxy.py` listens on `127.0.0.1:8791`, and for every request:
 
-1. mints an installation token by piping `deploy/rtp-mcp/mint.py` over SSH to
-   LAB-HOST-2 and running it under `sudo -n` there (the key never leaves the host),
-2. caches it in memory for 50 minutes,
+1. pipes the deployed canonical `infra-info/scripts/gh-app-api` copy over SSH to
+   LAB-HOST-2 as `sudo -n python3 - --mint-only --quiet` (the key never leaves the
+   host),
+2. caches the resulting token in memory for 50 minutes,
 3. injects `Authorization: Bearer <token>` and streams the response back.
 
 No PAT exists on this workstation at any point, and no key does either.
 
 **Wiring.** `claude mcp add --transport http --scope user github
 http://127.0.0.1:8791/mcp`, and the plugin's server is disabled (its header can
-never resolve without a PAT). The canonical scripts and the unit live in
-`deploy/rtp-mcp/`; `~/.config/rtp-mcp/{mint,proxy}.py` are symlinks to them so
-there is one copy.
+never resolve without a PAT). The proxy and unit live in `deploy/rtp-mcp/`;
+`~/.config/rtp-mcp/proxy.py` is a symlink to the proxy. The separately deployed
+`~/.config/rtp-mcp/gh-app-api` must be byte-identical to the reviewed canonical
+helper in infra-info. The former duplicate `mint.py` was removed after the live
+client and git-sourced rollback checks on 2026-11-30.
 
 **Deliberate omission:** the proxy does not send `X-GitHub-Api-Version`. The
 MCP endpoint rejects the REST API version header with `invalid apiVersion`.
