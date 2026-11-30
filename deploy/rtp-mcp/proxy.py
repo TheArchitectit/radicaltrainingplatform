@@ -24,7 +24,7 @@ import urllib.request
 
 UPSTREAM = "https://api.githubcopilot.com/mcp/"
 LISTEN = ("127.0.0.1", 8791)
-MINT = pathlib.Path.home() / ".config/rtp-mcp/mint.py"
+MINT = pathlib.Path.home() / ".config/rtp-mcp/gh-app-api"
 REFRESH_AFTER = 50 * 60  # installation tokens live 60 minutes
 
 _lock = threading.Lock()
@@ -37,7 +37,7 @@ def token():
             return _token["value"]
         proc = subprocess.run(
             ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
-             "user001@lab-host-2", "sudo -n python3 -"],
+             "user001@lab-host-2", "sudo -n python3 - --mint-only --quiet"],
             input=MINT.read_bytes(), capture_output=True, check=True, timeout=60)
         value = proc.stdout.decode().strip()
         if not value:
