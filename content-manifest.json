@@ -6086,8 +6086,8 @@
     },
     {
       "path": "content/exams/NCA-75/remap.csv",
-      "sha256": "e6a55dfb11973caa2e183985f0c081cb6cc8a5997dd0c9b239d43ec81f2ddbea",
-      "bytes": 32732
+      "sha256": "49ad7f66f28fc7ab4f1e1fb35d4df25e588b493b163141023928bf07b4d51342",
+      "bytes": 32591
     },
     {
       "path": "content/provenance/AWS-SAA/Q1.json",
