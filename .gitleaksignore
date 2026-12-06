@@ -1,0 +1,3 @@
+# Historical training-scenario validator. The identical line now has a reviewed
+# disposition in scenarios-ticket.js. Limit this exception to its original commit.
+d364c1fccd8f653b8b0a55adf8893739136b3a50:RadicalTrainingPlatform.Web/js/views/scenarios.js:generic-api-key:70
