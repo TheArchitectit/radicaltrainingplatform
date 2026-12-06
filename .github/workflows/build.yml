@@ -19,7 +19,7 @@ jobs:
     runs-on: [self-hosted, devgate-rtp]
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Test path portability gate (SPEC-22 CI-02)
         run: |
@@ -355,7 +355,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # cp1252 consoles cannot print the lint output's emoji — force UTF-8
       # (this UnicodeEncodeError killed the 2026-09-02 Windows legs).
