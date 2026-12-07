@@ -35,7 +35,7 @@ concurrency:
 
 jobs:
   browser-gates:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, devgate-rtp]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4

@@ -30,7 +30,7 @@ permissions:
 jobs:
   analyse:
     name: Analyse (${{ matrix.language }})
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, devgate-rtp]
     strategy:
       fail-fast: false
       matrix:
