@@ -178,10 +178,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:nuget/coverlet.collector@10.0.1",
+      "bom-ref": "pkg:nuget/coverlet.collector@10.1.1",
       "name": "coverlet.collector",
-      "version": "10.0.1",
-      "purl": "pkg:nuget/coverlet.collector@10.0.1",
+      "version": "10.1.1",
+      "purl": "pkg:nuget/coverlet.collector@10.1.1",
       "scope": "excluded"
     },
     {
