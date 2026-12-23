@@ -82,10 +82,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.9",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@11.0.1",
       "name": "Microsoft.Extensions.DependencyInjection.Abstractions",
-      "version": "10.0.9",
-      "purl": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.9",
+      "version": "11.0.1",
+      "purl": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@11.0.1",
       "scope": "required"
     },
     {
@@ -98,10 +98,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.9",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@11.0.1",
       "name": "Microsoft.Extensions.Logging.Abstractions",
-      "version": "10.0.9",
-      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.9",
+      "version": "11.0.1",
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@11.0.1",
       "scope": "required"
     },
     {
