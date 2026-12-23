@@ -35,7 +35,7 @@ jobs:
       # token for an empty id and reporting something unrelated downstream.
       - name: Mint an installation token from the fleet App
         id: app
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ vars.DEVGATE_SWEEP_APP_ID }}
           private-key: ${{ secrets.DEVGATE_SWEEP_APP_PRIVATE_KEY }}
