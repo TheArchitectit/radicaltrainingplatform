@@ -38,7 +38,7 @@ jobs:
     runs-on: [self-hosted, devgate-rtp]
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # 1. Case-sensitive module graph: catches a dead import before spending a
       #    browser launch on it.
