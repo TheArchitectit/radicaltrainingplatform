@@ -138,10 +138,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:nuget/Microsoft.Testing.Platform.MSBuild@2.4.1",
+      "bom-ref": "pkg:nuget/Microsoft.Testing.Platform.MSBuild@2.5.3",
       "name": "Microsoft.Testing.Platform.MSBuild",
-      "version": "2.4.1",
-      "purl": "pkg:nuget/Microsoft.Testing.Platform.MSBuild@2.4.1",
+      "version": "2.5.3",
+      "purl": "pkg:nuget/Microsoft.Testing.Platform.MSBuild@2.5.3",
       "scope": "excluded"
     },
     {
