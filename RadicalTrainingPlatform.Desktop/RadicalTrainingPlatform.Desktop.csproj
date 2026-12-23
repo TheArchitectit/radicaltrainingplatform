@@ -23,7 +23,7 @@
     <PackageReference Include="Avalonia" Version="12.2.1" />
     <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
     <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.1" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.3" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
     <!-- Chromium Embedded for cross-platform WebView (Lab Simulator) -->
     <PackageReference Include="CefGlue.Avalonia" Version="120.6099.215" />
     <PackageReference Include="CefGlue.Common" Version="120.6099.215" />
