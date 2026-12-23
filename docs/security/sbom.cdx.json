@@ -42,10 +42,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:nuget/Avalonia.Headless.XUnit@12.1.3",
+      "bom-ref": "pkg:nuget/Avalonia.Headless.XUnit@12.2.1",
       "name": "Avalonia.Headless.XUnit",
-      "version": "12.1.3",
-      "purl": "pkg:nuget/Avalonia.Headless.XUnit@12.1.3",
+      "version": "12.2.1",
+      "purl": "pkg:nuget/Avalonia.Headless.XUnit@12.2.1",
       "scope": "excluded"
     },
     {
