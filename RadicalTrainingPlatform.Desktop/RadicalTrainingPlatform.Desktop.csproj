@@ -22,7 +22,7 @@
          XAML-load risk (SimpleTheme from 11.2.3 against a 12.x core). -->
     <PackageReference Include="Avalonia" Version="12.2.1" />
     <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
-    <PackageReference Include="Avalonia.Themes.Simple" Version="12.1.3" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.1" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
     <!-- Chromium Embedded for cross-platform WebView (Lab Simulator) -->
     <PackageReference Include="CefGlue.Avalonia" Version="120.6099.215" />
