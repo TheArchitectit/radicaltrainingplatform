@@ -10,7 +10,7 @@ Takeover gap analysis (2026-12-06): [`GAP-ANALYSIS-2026-12-06.md`](GAP-ANALYSIS-
 
 **Note:** `.devgate/openspec/` in the working tree belongs to a different project (the DevGate fleet/gate platform), not RTP. It is untracked and out of scope here — do not modify it during RTP work.
 
-## Open changes (1)
+## Open changes
 
 ### `rtp-beginner-tracks-2026-10` — Beginner certification tracks (A+ / Network+ / NCA 7.5)
 
@@ -45,6 +45,16 @@ Takeover gap analysis (2026-12-06): [`GAP-ANALYSIS-2026-12-06.md`](GAP-ANALYSIS-
 | New gates | `tests/gates/run_shellcheck_provision_fixtures.sh` (5 fixtures), `scripts/check-test-path-portability.py` (+ `--self-test` with bad/good fixtures) |
 | RedEye lane | `not-applicable` — no scored item, key or blueprint claim is touched; recorded rather than omitted per the standing rule |
 | Tripwires | None triggered. HG-01 untouched. |
+
+### `rtp-dependabot-version-groups-2026-12` — Group scheduled Dependabot updates
+
+| Field | Value |
+|---|---|
+| Status | Proposed for NEXT-895 and NEXT-901 |
+| Scope | Existing NuGet and GitHub Actions entries, version updates only; no security update or runner policy change |
+| Per-spec doc | [SPEC-23](sprints/openspec/SPEC-23-dependabot-version-groups.md) |
+| Execution | [Sprint NEXT-895 / NEXT-901](sprints/SPRINT-NEXT-895.md) |
+| RedEye lane | Not applicable; no scored content or blueprint claim changes |
 
 ## Closed / superseded
 
