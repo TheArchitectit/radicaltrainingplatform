@@ -148,7 +148,7 @@ sandbox "$WS/ghost"
 # Retarget a real component's bom-ref rather than inserting a new object: the
 # anchor must be inside the top-level components array, not the tool metadata.
 seed "$WS/ghost/docs/security/sbom.cdx.json" \
-    '"bom-ref": "pkg:nuget/Avalonia.Desktop@12.1.3"' \
+    '"bom-ref": "pkg:nuget/Avalonia.Desktop@12.2.1"' \
     '"bom-ref": "pkg:nuget/Ghost@1.0.0"'
 must_fail "the SBOM names a component the tree lacks" \
     "nothing in the tree references it" "$WS/ghost"
