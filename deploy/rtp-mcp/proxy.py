@@ -14,6 +14,7 @@ Deliberately does NOT send X-GitHub-Api-Version: the MCP endpoint answers
 "invalid apiVersion" to the REST API version header (measured).
 """
 import http.server
+import os
 import pathlib
 import socketserver
 import subprocess
@@ -37,7 +38,7 @@ def token():
             return _token["value"]
         proc = subprocess.run(
             ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
-             "ci-user@lab-host-2", "sudo -n python3 - --mint-only --quiet"],
+             os.environ.get("RTP_MINT_SSH_TARGET", "lab-host-2"), "sudo -n python3 - --mint-only --quiet"],
             input=MINT.read_bytes(), capture_output=True, check=True, timeout=60)
         value = proc.stdout.decode().strip()
         if not value:

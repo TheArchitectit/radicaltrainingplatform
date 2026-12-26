@@ -42,7 +42,7 @@ class TokenTests(unittest.TestCase):
         self.assertEqual(second, first)
         run.assert_called_once_with(
             ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
-             "ci-user@lab-host-2", "sudo -n python3 - --mint-only --quiet"],
+             "lab-host-2", "sudo -n python3 - --mint-only --quiet"],
             input=b"canonical helper bytes\n", capture_output=True,
             check=True, timeout=60)
         self.assertNotIn("synthetic-mint-output", output.getvalue())
