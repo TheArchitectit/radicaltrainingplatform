@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Cross-platform certification study platform for Nutanix (and future vendors). 1,458 validated practice questions across 4 exams, synthwave-themed UI, blueprint coverage tracking, and a lab simulator.
+Cross-platform certification study platform for Nutanix, CompTIA, Azure, and AWS: 1,458 legacy Nutanix practice questions (4 exams, desktop/legacy) plus 1,199 `draft-preview` PWA items (6 exams, 5 tracks), synthwave-themed UI, blueprint coverage tracking, and a lab simulator.
 
 **Stack:** .NET 10 / C# 13 / Avalonia 12.0 / QuestPDF / HTML+JS PWA
 
@@ -114,7 +114,7 @@ Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `rename`
 
 | File | Purpose |
 |------|---------|
-| `docs/sprints/SPRINT-PLAN.md` | Master sprint plan (44 sprints); per-sprint details in `docs/sprints/SPRINT-NN.md` |
+| `docs/sprints/SPRINT-PLAN.md` | Master sprint plan (48 sprints; Phases 1–5 incl. OpenSpec `rtp-beginner-tracks-2026-10`); per-sprint details in `docs/sprints/SPRINT-NN.md` |
 | `docs/DESIGN-PLAN.md` | Design plan (DI refactor: see Phase 1.5) |
 | `docs/MASTER-PROJECT-PLAN.md` | Multi-year roadmap |
 | `docs/ROADMAP-CROSSPLATFORM.md` | Cross-platform architecture decisions |

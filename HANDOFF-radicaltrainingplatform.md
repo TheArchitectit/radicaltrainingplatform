@@ -11,17 +11,17 @@
 > change packages, and [`docs/CARRY-FORWARD.md`](docs/CARRY-FORWARD.md) for what
 > is blocked, deferred, and checked-and-dismissed at the last measured head.
 >
-> **Continuing the key02/publish work?** Resume at **downstream verification of
-> `main` @ `b55ac5ea41e4c0ddf5f4c6aacf2f4be008bd063a`** — see
-> [Where to resume](#where-to-resume) below. The change is landed on main and
-> owner CI is green at that exact head; downstream/deployment proof is a
-> separate, still-open step.
+> **Continuing the key02/publish work?** The historical `b55ac5ea` head was
+> superseded by the 2026-12-26 history cleanup on `main` (current head:
+> `2d4c14375fc57b2fac7b836143ae47034506ccf9`, aligned locally 2026-12-29). See
+> [Where to resume](#where-to-resume) below; downstream/deployment proof remains
+> a separate, still-open step.
 
 For content sprint pickup, use [`docs/SPRINT-PLAN.md`](docs/SPRINT-PLAN.md)
 (legacy working list) and the authoritative phase-structured plan at
 [`docs/sprints/SPRINT-PLAN.md`](docs/sprints/SPRINT-PLAN.md) (Phase 5 = the
 `rtp-beginner-tracks-2026-10` package, Sprints 45–48). Per-spec documents are
-under [`docs/sprints/openspec/`](docs/sprints/openspec/) (SPEC-00..SPEC-22).
+under [`docs/sprints/openspec/`](docs/sprints/openspec/) (SPEC-00..SPEC-23).
 [`docs/OVERNIGHT-QUEUE.md`](docs/OVERNIGHT-QUEUE.md) is the batched execution
 queue format; [`docs/ITEM-HYGIENE.md`](docs/ITEM-HYGIENE.md) documents what the
 item gates check and what they cannot say.
@@ -33,7 +33,7 @@ item gates check and what they cannot say.
 | Remote | `git@github.com:TheArchitectit/radicaltrainingplatform.git` |
 | Default branch | `main` |
 | Visibility | public |
-| Verified head (2026-12-02) | `main` = `b55ac5ea41e4c0ddf5f4c6aacf2f4be008bd063a` (read-only `git ls-remote`) |
+| Verified head (2026-12-29) | `main` = `2d4c14375fc57b2fac7b836143ae47034506ccf9` (aligned to `origin/main`; `.devgate` bumped to `56e9d82b`, `openspec/slices/` added) |
 
 ## What this repo is
 
@@ -69,17 +69,19 @@ ci-key-surface key-02 publication path that Gateway's Dec 2 wrap-up tracks.
 | `RadicalTrainingPlatform.Legacy.WinForms/` | Preserved Windows-only UI (exempt from file-size gate by checked rule) |
 | `scripts/` | Content generators and gates (`check-*.py`, `validate-manifests.py`, `generate-study-content.py`, `lint-content.py`) |
 | `tests/gates/` | `run_freeze_chain.sh` (the CI gate chain as one command) + fixture runners |
-| `docs/sprints/`, `docs/sprints/openspec/` | Authoritative sprint plan + SPEC-00..SPEC-22 per-spec docs |
+| `docs/sprints/`, `docs/sprints/openspec/` | Authoritative sprint plan + SPEC-00..SPEC-23 per-spec docs |
 | `deploy/` | Runner quadlet, `rtp-mcp` proxy, GitHub-App CI auth and runner-rebuild runbooks |
 | `.github/workflows/` | `build.yml` (the gate definition), `codeql.yml`, `secret-validation.yml`, `app-auth-smoke.yml`, `drift-scan.yml`, `guardrails-compliance.yml`, `web-browser.yml` |
 
 ## Reading OpenSpec status
 
 Use [`docs/OPENSPEC-INDEX.md`](docs/OPENSPEC-INDEX.md) at the revision under
-review. Two packages are open: `rtp-beginner-tracks-2026-10` (Phase 5, tasks
-T-01..T-46 landed; Sprint 48 rows S48-01/03/04 blocked on named inputs) and
-`rtp-ci-gate-repair-2026-11` (implemented, awaiting a green freeze chain at its
-landing head). Claims are evidenced at a named head SHA — the freeze record
+review. Three packages are tracked there: `rtp-beginner-tracks-2026-10` (Phase 5,
+tasks T-01..T-46 landed; Sprint 48 rows S48-01/03/04 blocked on named inputs),
+`rtp-ci-gate-repair-2026-11` (`SPEC-22`, implemented, awaiting a green freeze
+chain at the current head), and `rtp-dependabot-version-groups-2026-12`
+(`SPEC-23`, landed at `27b4147`, awaiting a grouped Dependabot PR). Claims are
+evidenced at a named head SHA — the freeze record
 quotes an "N/N at SHA" total, and a total measured at a different commit is not
 evidence for this one. The RedEye review lane is a standing rule for every
 OpenSpec. Per-row "Not verified" notes in the sprint files are the source of
@@ -89,31 +91,24 @@ out of scope here.
 
 ## Where to resume
 
-1. **key02 downstream verification (Dec 2).** `deploy/rtp-mcp: collapse mint
-   into canonical gh-app-api (ci-key-surface key-02)` is landed on `main` at
-   `b55ac5ea41e4c0ddf5f4c6aacf2f4be008bd063a` (2026-11-30). All nine checks at
-   that exact head are green (Build, CodeQL C# and JS/TS, Secret Validation
-   incl. pinned gitleaks + .env check, App Auth Smoke — GitHub Actions as
-   issuer). **Gateway's next step is downstream verification against that exact
-   source** — the intended `gh-app-api` path, source provenance, and any
-   consumer/deployed artifact. Green owner CI is not proof of downstream
-   deployment or live credential behavior; verify that separately. Treat
-   key02/publish as main-landed source, not an unmerged candidate (the open PRs
-   visible on 2026-12-02 were dependency updates).
-2. **Local working tree (resolved 2026-12-02).** The checkout carried six
-   locally modified files (`content/exams/NCA-75/remap.csv` + five
-   `docs/drive-ingest-2026-10-10/` files) plus 41 provenance tool
-   date-stamps. Classified as line-ending churn and tool stamps, not
-   preserved work: the date-stamps were discarded, and the six CRLF
-   stragglers (committed with CRLF bytes against the SPEC-22 CI-02
-   LF-mandatory policy) were normalized to LF with the bundle manifest
-   regenerated — landed as `572c9e4`. Not a restart point.
-3. **Active content work orders** (repository state as of the docs' own dates):
+1. **Local alignment & collaborative slices setup (2026-12-29).** Local `main`
+   was aligned to `origin/main` @ `2d4c14375fc57b2fac7b836143ae47034506ccf9`
+   after the 2026-12-26 history cleanup, `.devgate` was updated to `56e9d82b`
+   (`v1.10.1-2-g56e9d82b`, collaborative slices), the 10 merged local `pr-*`
+   branches were pruned, and `openspec/slices/` was initialized from
+   `openspec/slices-manifest.json`.
+2. **key02 downstream verification.** The `deploy/rtp-mcp` proxy mint change is
+   on `main` (updated at `2d4c143` to read `RTP_MINT_SSH_TARGET` from the
+   environment or an SSH alias). Historical `b55ac5ea` checks do not prove
+   downstream deployment or live credential behavior; Gateway's downstream
+   verification remains open.
+3. **Active content & backlog work orders** (repository state as of the docs' own dates):
    - `docs/CARRY-FORWARD.md` "Next session": local RedEye model (unblocks
      S48-01/S48-03), AHV 11 admin guide / AOS guide (unblocks S48-04's
-     storage-fabric claims), `forge-bot/NEXT-548` branch disposition (owner
-     call), and re-run `tests/gates/run_freeze_chain.sh --expect-sha <full SHA>`
-     after any change.
+     storage-fabric claims), `chore/digest-followups` (`b61a835`, `NEXT-946`)
+     and `forge-bot/NEXT-548` (`cf78f75`) branch disposition (owner call), and
+     a full `tests/gates/run_freeze_chain.sh --expect-sha <full SHA>` run on a
+     host with `.NET 10 SDK`, network/ShellCheck provisioning, and headless Chrome.
    - `docs/OVERNIGHT-QUEUE.md`: its 2026-11-21 run is complete (W1–W5 done);
      the "Blocked — not queued" table lists the rows that need owner decisions
      (RedEye provider activation — a SPEC-15 tripwire; the AHV/AOS guide; a
@@ -169,12 +164,14 @@ a gate that cannot fail proves nothing.
 
 ## Open questions
 
-- **No freeze-chain total is recorded at `b55ac5ea`.** The most recent totals
-  in the docs are **77/77 at `00aed23`** (2026-11-23, SPEC-22) while
-  `CARRY-FORWARD.md`'s header still names 74/74 at `96f1ae9`. Which total (if
-  either) holds at the key02 head is unverified here — re-run
-  `run_freeze_chain.sh --expect-sha b55ac5ea41e4c0ddf5f4c6aacf2f4be008bd063a`
-  to establish it.
+- **No full green freeze-chain total is recorded at `2d4c143`.** The most recent
+  green historical totals are **77/77 at `00aed23`** (2026-11-23, SPEC-22) and
+  **74/74 at `96f1ae9`** (2026-11-04). A 2026-12-29 sandbox run at `2d4c143`
+  scored **64/77**: all 13 failures were environmental (1 network download in
+  `run_shellcheck_provision_fixtures.sh`, 6 missing `.NET 10.0.100` SDK while
+  only `11.0.101` is installed, 6 missing `/opt/google/chrome/google-chrome`).
+  Re-run `run_freeze_chain.sh --expect-sha 2d4c14375fc57b2fac7b836143ae47034506ccf9`
+  on a CI/full-toolchain host to establish a green total.
 - **RedEye model stage**: S48-01/S48-03 stay blocked until a provider (or the
   owner-requested local model, endpoint + model name) is activated — a SPEC-15
   tripwire, i.e. an owner decision. The shipped default is `activation: false`;
@@ -183,8 +180,9 @@ a gate that cannot fail proves nothing.
   / AOS guide or the owner's sign-off on the sheet's remaining claims.
 - **S48-07 rights column**: no rights review of the six ingest-source PDFs has
   been performed — that is the column's honest value, not a bug.
-- **`forge-bot/NEXT-548`** is still local-only and flagged by the audit digest:
-  land it or delete it (owner call).
+- **`chore/digest-followups` (`b61a835`, `NEXT-946`) and `forge-bot/NEXT-548`
+  (`cf78f75`)** are still local-only and flagged by the audit digest: land or
+  relocate/delete them (owner call).
 - The exact scope of Gateway's downstream verification (what artifact, what
   environment, what constitutes a pass) is defined outside this repository and
   is not known here.

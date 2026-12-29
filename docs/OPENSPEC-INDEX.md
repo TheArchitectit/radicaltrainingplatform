@@ -1,7 +1,6 @@
 # OpenSpec Index — RadicalTrainingPlatform
 
-Last reconciled: 2026-10-10 against main @ 88877b2; execution state
-2026-10-18 on `feature/rtp-beginner-tracks` @ `da77118` — see
+Last reconciled: 2026-12-29 against `main` @ `2d4c143` (after history cleanup and `SPEC-23` landing) — see
 [`CARRY-FORWARD.md`](CARRY-FORWARD.md) for what is blocked and deferred.
 Product-level gaps and the per-objective content roadmap (2026-10-20):
 [`GAP-ANALYSIS-2026-10-20.md`](GAP-ANALYSIS-2026-10-20.md).
@@ -50,7 +49,7 @@ Takeover gap analysis (2026-12-06): [`GAP-ANALYSIS-2026-12-06.md`](GAP-ANALYSIS-
 
 | Field | Value |
 |---|---|
-| Status | Proposed for NEXT-895 and NEXT-901 |
+| Status | **Landed on `main` @ `27b4147` (NEXT-895 / NEXT-901)** — Dependabot service execution not yet verified by a grouped PR |
 | Scope | Existing NuGet and GitHub Actions entries, version updates only; no security update or runner policy change |
 | Per-spec doc | [SPEC-23](sprints/openspec/SPEC-23-dependabot-version-groups.md) |
 | Execution | [Sprint NEXT-895 / NEXT-901](sprints/SPRINT-NEXT-895.md) |

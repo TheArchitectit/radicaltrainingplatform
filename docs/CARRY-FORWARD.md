@@ -1,9 +1,12 @@
-# Carry-forward — state at 2026-11-04
+# Carry-forward — reconciled 2026-12-29 (historical closures dated inline)
 
-**Measured head:** `96f1ae9` on `main` (each closure below records its own SHA
-and chain total; this line names the overnight run's last verified commit).
-**Freeze chain:** **74/74 at `96f1ae9`**, measured with `--expect-sha` on the full
-40-character SHA.
+**Current head:** `2d4c143` on `main` (aligned 2026-12-29 after history cleanup;
+`SPEC-23` landed at `27b4147`).
+**Freeze chain:** Latest full green historical totals are **77/77 at `00aed23`**
+(2026-11-23, SPEC-22) and **74/74 at `96f1ae9`** (2026-11-04). A 2026-12-29
+sandbox run at `2d4c143` passed **64/77** (all 13 failures environmental:
+no network for ShellCheck download fixture, no `.NET 10.0.100` SDK, no Chrome
+binary). No green total is claimed at `2d4c143` yet.
 **OpenSpec package:** `rtp-beginner-tracks-2026-10` — every task T-01..T-46 is
 landed. Sprint 48: S48-02/05/06/07/08 ✅; S48-01/S48-03 blocked on the RedEye provider; S48-04's
 storage-fabric claims need the AHV guide, which is not obtainable.
@@ -156,7 +159,12 @@ than papered over with invented examples.
    the owner approved sourcing it.
 3. **AHV 11 / AOS guide** would close the rest of S48-04's claims. It is the
    second pointer-only PDF; the vendor URL is not known to this repository.
-4. The bot branch `forge-bot/NEXT-548` is still local-only and the audit digest
-   keeps flagging it: land it or delete it (owner call).
-5. Re-run `bash tests/gates/run_freeze_chain.sh --expect-sha <full SHA>` after
-   any change and record the new total at the new head.
+4. The local-only digest/bot branches `chore/digest-followups` (`b61a835`,
+   `NEXT-946`/`NEXT-939`) and `forge-bot/NEXT-548` (`cf78f75`) remain flagged
+   by the audit digest: decide whether they belong in-repo and push or
+   relocate/delete them (owner call).
+5. Re-run `bash tests/gates/run_freeze_chain.sh --expect-sha 2d4c14375fc57b2fac7b836143ae47034506ccf9`
+   on a host with `.NET 10 SDK`, ShellCheck provisioning/network, and headless
+   Chrome (or after the next commit) and record the green total at that head.
+6. Confirm Dependabot executes a grouped version-update PR under `SPEC-23`
+   (`27b4147`; `tests/gates/test_dependabot_groups.py` passed 3/3 locally).

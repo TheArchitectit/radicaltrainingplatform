@@ -1,0 +1,226 @@
+{
+  "schema": "devgate.collaboration/v1",
+  "packages": [
+    {
+      "change": "rtp-beginner-tracks-2026-10",
+      "alias": "beginner-tracks",
+      "disposition": "active",
+      "integration": "main",
+      "depends_on": [],
+      "partitions": [
+        {
+          "title": "nca-obj-3-2-and-beta-headings",
+          "depends_on": [],
+          "blocked_on": [],
+          "requirements": [
+            {
+              "id": "REQ-NCA-06",
+              "title": "Fill measured objective 3.2 gap with original items",
+              "spec_path": "docs/sprints/openspec/SPEC-06-nca.md",
+              "task_refs": ["nca-obj-3-2-items", "nca-obj-3-2-gates"]
+            },
+            {
+              "id": "REQ-NCA-05",
+              "title": "Remove surviving beta Domain headings from NCA-75 root banks",
+              "spec_path": "docs/sprints/openspec/SPEC-06-nca.md",
+              "task_refs": ["nca-beta-headings-cleanup"]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "nca-obj-3-2-items",
+              "section": "content",
+              "text": "Author original NCA-75 items mapped to objective 3.2 without renumbering existing IDs.",
+              "checked": false
+            },
+            {
+              "id": "nca-obj-3-2-gates",
+              "section": "verification",
+              "text": "Regenerate bundle manifests if needed and verify remap, hygiene, identity, and README count gates.",
+              "checked": false
+            },
+            {
+              "id": "nca-beta-headings-cleanup",
+              "section": "content",
+              "text": "Remove surviving beta Domain headings from NCA-75-Part1..3.md while keeping remap.csv oldDomain intact.",
+              "checked": false
+            }
+          ]
+        },
+        {
+          "title": "nca-provenance-and-lane-checks",
+          "depends_on": [],
+          "blocked_on": [
+            "owner-c02-provenance-policy",
+            "owner-redeye-activation"
+          ],
+          "requirements": [
+            {
+              "id": "REQ-NCA-01",
+              "title": "Every remapped NCA-75 row passes the RedEye lane",
+              "spec_path": "docs/sprints/openspec/SPEC-06-nca.md",
+              "task_refs": ["nca-remap-lane-pass"]
+            },
+            {
+              "id": "REQ-REV-01",
+              "title": "Add explanation re-read and rights-status checks to RedEye lane",
+              "spec_path": "docs/sprints/openspec/SPEC-08A-redeye.md",
+              "task_refs": ["redeye-missing-checks"]
+            },
+            {
+              "id": "REQ-REV-04",
+              "title": "Resolve C-02 provenance records for legacy NCA-75 root banks",
+              "spec_path": "docs/sprints/openspec/SPEC-08A-redeye.md",
+              "task_refs": ["nca-legacy-provenance"]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "nca-legacy-provenance",
+              "section": "provenance",
+              "text": "Establish owner-approved C-02 provenance records for the 140 legacy NCA-75 root bank items (do not fabricate from remap.csv).",
+              "checked": false
+            },
+            {
+              "id": "redeye-missing-checks",
+              "section": "gates",
+              "text": "Implement explanation re-read and rights-status checks in the RedEye lane with failing and passing fixtures.",
+              "checked": false
+            },
+            {
+              "id": "nca-remap-lane-pass",
+              "section": "verification",
+              "text": "Re-run the RedEye lane and gate across all 140 NCA-75 rows after provenance and checks land.",
+              "checked": false
+            }
+          ]
+        },
+        {
+          "title": "nca-cheatsheet-remainder",
+          "depends_on": [],
+          "blocked_on": [
+            "owner-ahv-aos-guide-remainder"
+          ],
+          "requirements": [
+            {
+              "id": "REQ-NCA-04",
+              "title": "Verify remaining NCA cheatsheet claims outside pc.7.5 and AHV 11.2 guides",
+              "spec_path": "docs/sprints/openspec/SPEC-06-nca.md",
+              "task_refs": ["nca-cheatsheet-remaining-claims"]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "nca-cheatsheet-remaining-claims",
+              "section": "content",
+              "text": "Verify or sign off remaining unverified claims (RF copies, extent sizes, EC-X, AES, CVM role table, PE API v2.0, Pulse, SAML/MFA, S3 vendor names) and rerun cheatsheet fixtures.",
+              "checked": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "change": "rtp-scenarios-next",
+      "alias": "scenarios-next",
+      "disposition": "planning-only",
+      "integration": "main",
+      "depends_on": [],
+      "partitions": [
+        {
+          "title": "scenario-renderers-remaining",
+          "depends_on": [],
+          "blocked_on": [],
+          "requirements": [
+            {
+              "id": "REQ-SC-01",
+              "title": "Deterministic validators for new scenario renderers",
+              "spec_path": "docs/sprints/openspec/SPEC-07-scenarios.md",
+              "task_refs": ["scenario-renderer-design", "scenario-renderer-fixtures"]
+            },
+            {
+              "id": "REQ-SC-05",
+              "title": "Simulated-environment labeling on new scenario renderers",
+              "spec_path": "docs/sprints/openspec/SPEC-07-scenarios.md",
+              "task_refs": ["scenario-renderer-design"]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "scenario-renderer-design",
+              "section": "planning",
+              "text": "Design deterministic renderer(s) beyond ip/gateway/dns Ticket Lab for the 13 remaining planned scenarios (A+ Core 2, AZ-104, AWS-SAA).",
+              "checked": false
+            },
+            {
+              "id": "scenario-renderer-fixtures",
+              "section": "tests",
+              "text": "Define fresh-seed negative, wrong-state negative, and walkthrough-to-100% fixtures for each new renderer.",
+              "checked": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "change": "rtp-ci-gate-repair-2026-11",
+      "alias": "ci-gate-repair",
+      "disposition": "record-only",
+      "integration": "main",
+      "depends_on": [],
+      "partitions": [
+        {
+          "title": "spec-22-full-chain-verification",
+          "depends_on": [],
+          "blocked_on": [],
+          "requirements": [
+            {
+              "id": "R-24",
+              "title": "Record green full-toolchain freeze-chain total at current head",
+              "spec_path": "docs/sprints/openspec/SPEC-22-ci-gate-repair.md",
+              "task_refs": ["spec-22-chain-run"]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "spec-22-chain-run",
+              "section": "verification",
+              "text": "Run run_freeze_chain.sh --expect-sha <HEAD> on a host with .NET 10 SDK, ShellCheck/network, and headless Chrome; record Windows CI conclusion.",
+              "checked": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "change": "rtp-dependabot-version-groups-2026-12",
+      "alias": "dependabot-groups",
+      "disposition": "record-only",
+      "integration": "main",
+      "depends_on": [],
+      "partitions": [
+        {
+          "title": "spec-23-grouped-pr-check",
+          "depends_on": [],
+          "blocked_on": [],
+          "requirements": [
+            {
+              "id": "RTP-DEP-02",
+              "title": "Confirm Dependabot executes a grouped version-update PR",
+              "spec_path": "docs/sprints/openspec/SPEC-23-dependabot-version-groups.md",
+              "task_refs": ["spec-23-observe-pr"]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "spec-23-observe-pr",
+              "section": "verification",
+              "text": "Observe a scheduled Dependabot run producing a grouped version-update PR for NuGet or GitHub Actions.",
+              "checked": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

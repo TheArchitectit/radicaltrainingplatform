@@ -1,0 +1,4 @@
+{"change": "rtp-beginner-tracks-2026-10", "disposition": "active", "note": "manifest-declared execution disposition, not execution approval", "slice": "SL-0001"}
+{"change": "rtp-scenarios-next", "disposition": "planning-only", "note": "manifest-declared execution disposition, not execution approval", "slice": "SL-0002"}
+{"change": "rtp-ci-gate-repair-2026-11", "disposition": "record-only", "note": "manifest-declared execution disposition, not execution approval", "slice": "SL-0003"}
+{"change": "rtp-dependabot-version-groups-2026-12", "disposition": "record-only", "note": "manifest-declared execution disposition, not execution approval", "slice": "SL-0004"}
