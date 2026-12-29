@@ -4,6 +4,7 @@ import { bus } from '../core/EventBus.js';
 import { toast } from '../components/Toast.js';
 import { TicketLabView } from './ticket-lab.js';
 import { NcaLabView } from './nca-lab.js';
+import { DecisionLabView } from './decision-lab.js';
 import { renderCompletionPanel } from '../core/CompletionPanel.js';
 import { interpreted, observation } from './scenarios-shared.js';
 import { STORE_CORE_SCENARIOS } from './scenarios-store-core.js';
@@ -14,6 +15,7 @@ import {
     validateAplusDns01, validateNetplusGw01, validateAplusIpconf01,
 } from './scenarios-ticket.js';
 import { NCA_ALERT_LAB, NCA_MAINT_SEQUENCE, NCA_SCENARIOS, NCA_TOOL_LAB } from './scenarios-nca.js';
+import { CLOUD_SCENARIOS, AZ104_RBAC_LAB, AWS_SAA_HA_LAB } from './scenarios-cloud.js';
 
 /**
  * Guided Lab Scenarios — JSON-driven lab exercises across all exams.
@@ -40,6 +42,7 @@ export {
     validateAplusDns01, validateNetplusGw01, validateAplusIpconf01,
 };
 export { NCA_TOOL_LAB, NCA_MAINT_SEQUENCE, NCA_ALERT_LAB };
+export { CLOUD_SCENARIOS, AZ104_RBAC_LAB, AWS_SAA_HA_LAB };
 
 /**
  * The catalogue in authored order: the store-based lab set, then the CompTIA
@@ -51,6 +54,7 @@ export const SCENARIOS = [
     ...STORE_ADVANCED_SCENARIOS,
     ...TICKET_SCENARIOS,
     ...NCA_SCENARIOS,
+    ...CLOUD_SCENARIOS,
 ];
 
 export class ScenariosView extends BaseView {
@@ -143,16 +147,19 @@ export class ScenariosView extends BaseView {
         const scenario = SCENARIOS.find(s => s.id === id);
         if (!scenario) return;
 
-        // Ticket scenarios run in the shared TicketLabView renderer (T-13);
-        // the NCA beginner decision tasks run in NcaLabView (T-35); the
-        // objective-checklist flow below stays for store-based scenarios.
-        if (scenario.renderer === 'ticket' || scenario.renderer === 'nca-lab') {
+        // Ticket scenarios run in TicketLabView (T-13); NCA beginner decision
+        // tasks run in NcaLabView (T-35); cloud/governance decision scenarios
+        // run in DecisionLabView (SL-0002); the objective-checklist flow below
+        // stays for store-based scenarios.
+        if (scenario.renderer === 'ticket' || scenario.renderer === 'nca-lab' || scenario.renderer === 'decision-lab') {
             const listDiv = document.getElementById('scenario-list');
             const activeDiv = document.getElementById('active-scenario');
             if (!listDiv || !activeDiv) return;
             listDiv.style.display = 'none';
             activeDiv.style.display = '';
-            const lab = scenario.renderer === 'ticket' ? new TicketLabView() : new NcaLabView();
+            const lab = scenario.renderer === 'ticket' ? new TicketLabView()
+                : scenario.renderer === 'nca-lab' ? new NcaLabView()
+                : new DecisionLabView();
             lab.render({ scenario }).then(el => {
                 activeDiv.innerHTML = '';
                 activeDiv.appendChild(el);

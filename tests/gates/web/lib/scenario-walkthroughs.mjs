@@ -335,6 +335,19 @@ export const WALKTHROUGHS = {
         await traceAdd({ action: 'alert-opened', alert: 'alert-001' });
         await traceAdd({ action: 'triage-selected', step: 'expand-container' });
     },
+    // ── Cloud governance & HA decision labs (SL-0002 / rtp-scenarios-next) ──
+    'az104-rbac-01': async () => {
+        await traceAdd({ action: 'decision-brief-opened', scenario: 'az104-rbac-01' });
+        await traceAdd({ action: 'decision-selected', scenario: 'az104-rbac-01', step: 'role', choice: 'contributor' });
+        await traceAdd({ action: 'decision-selected', scenario: 'az104-rbac-01', step: 'scope', choice: 'resource-group' });
+        await traceAdd({ action: 'decision-selected', scenario: 'az104-rbac-01', step: 'identity', choice: 'managed-identity' });
+    },
+    'aws-saa-ha-01': async () => {
+        await traceAdd({ action: 'decision-brief-opened', scenario: 'aws-saa-ha-01' });
+        await traceAdd({ action: 'decision-selected', scenario: 'aws-saa-ha-01', step: 'compute', choice: 'asg-multi-az' });
+        await traceAdd({ action: 'decision-selected', scenario: 'aws-saa-ha-01', step: 'database', choice: 'rds-multi-az-private' });
+        await traceAdd({ action: 'decision-selected', scenario: 'aws-saa-ha-01', step: 'decoupling', choice: 'sqs-queue' });
+    },
 };
 
 /**

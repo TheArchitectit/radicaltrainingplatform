@@ -34,13 +34,14 @@ const { SCENARIOS } = await import('../../../RadicalTrainingPlatform.Web/js/view
 /**
  * The catalog holds 44 pre-existing scenarios, the 2 CompTIA ticket scenarios
  * built in Sprint 46, the 4 NCA beginner scenarios the plan's "44 + 6"
- * counted, and — as of the 2026-10-26 content pass — the address-conflict
- * ticket (aplus-ipconf-01). This report pins the count at 51 and names every
- * one of them. The pin is the point: if a scenario is added or silently
+ * counted, the 2026-10-26 address-conflict ticket (aplus-ipconf-01), and —
+ * as of SL-0002 (2026-12-29) — the first two DecisionLabView cloud scenarios
+ * (az104-rbac-01, aws-saa-ha-01). This report pins the count at 53 and names
+ * every one of them. The pin is the point: if a scenario is added or silently
  * dropped, this report goes red rather than quietly reporting a different
  * catalog than the one it claims.
  */
-const EXPECTED_PRESENT = 51;
+const EXPECTED_PRESENT = 53;
 const NCA_IDS = ['nca-tool-01', 'nca-vm-01', 'nca-maint-01', 'nca-alert-01'];
 
 const rows = [];
