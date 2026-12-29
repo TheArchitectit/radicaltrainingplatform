@@ -1,6 +1,6 @@
 # NCA 7.5 Beta Practice Questions – Domains 3 & 4
 
-## Domain 3: Maintain Environmental Health (~25%)
+## Legacy Section 3 (superseded beta blueprint — see content/exams/NCA-75/remap.csv)
 
 ---
 
@@ -244,7 +244,7 @@ CPU ready time measures the percentage of time a VM is ready to run but is waiti
 
 ---
 
-## Domain 4: Describe Cluster Configuration (~25%)
+## Legacy Section 4 (superseded beta blueprint — see content/exams/NCA-75/remap.csv)
 
 ---
 

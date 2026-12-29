@@ -545,12 +545,12 @@
     {
       "bank": "NCA-75-Part1.md",
       "path": "NCA-75-Part1.md",
-      "sha256": "47d82de40dda240279fccb73733e01568f462d581b2e768278fb6af990d6ba71"
+      "sha256": "0ffc1b1e1d75536d2ad315feac4f473e4ea2c88356afe741b5a009379f0c26d7"
     },
     {
       "bank": "NCA-75-Part2.md",
       "path": "NCA-75-Part2.md",
-      "sha256": "a94dde1323cfb4c3bbabf0968e84ebc53a3f5349299788ddfa6a8444d9386dd9"
+      "sha256": "b09362ad91d9d5405119270ab0c635cefcef6220eb56837f975f9821df027645"
     },
     {
       "bank": "NCA-75-Part3-GapFill.md",
@@ -5476,13 +5476,13 @@
   "files": [
     {
       "path": "NCA-75-Part1.md",
-      "sha256": "47d82de40dda240279fccb73733e01568f462d581b2e768278fb6af990d6ba71",
-      "bytes": 20015
+      "sha256": "0ffc1b1e1d75536d2ad315feac4f473e4ea2c88356afe741b5a009379f0c26d7",
+      "bytes": 20081
     },
     {
       "path": "NCA-75-Part2.md",
-      "sha256": "a94dde1323cfb4c3bbabf0968e84ebc53a3f5349299788ddfa6a8444d9386dd9",
-      "bytes": 20967
+      "sha256": "b09362ad91d9d5405119270ab0c635cefcef6220eb56837f975f9821df027645",
+      "bytes": 21040
     },
     {
       "path": "NCA-75-Part3-GapFill.md",

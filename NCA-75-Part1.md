@@ -1,6 +1,6 @@
 # NCA 7.5 Beta Practice Questions – Domains 1 & 2
 
-## Domain 1: Describe Lifecycle Management (~20%)
+## Legacy Section 1 (superseded beta blueprint — see content/exams/NCA-75/remap.csv)
 
 ---
 
@@ -124,7 +124,7 @@ LCM orchestrates the entire upgrade process, including the rolling restart of CV
 
 ---
 
-## Domain 2: Describe Nutanix Basic Administration (~30%)
+## Legacy Section 2 (superseded beta blueprint — see content/exams/NCA-75/remap.csv)
 
 ---
 
