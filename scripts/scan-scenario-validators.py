@@ -13,9 +13,19 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-REGISTRIES = [
-    REPO_ROOT / "RadicalTrainingPlatform.Web" / "js" / "views" / "scenarios.js",
-]
+VIEWS_DIR = REPO_ROOT / "RadicalTrainingPlatform.Web" / "js" / "views"
+
+
+def repo_registries() -> list[Path]:
+    """All scenario registry modules: aggregator plus split scenarios-*.js files."""
+    if not VIEWS_DIR.is_dir():
+        return []
+    files = []
+    agg = VIEWS_DIR / "scenarios.js"
+    if agg.is_file():
+        files.append(agg)
+    files.extend(sorted(VIEWS_DIR.glob("scenarios-*.js")))
+    return files
 
 # An arrow function whose body is a lone `true` literal, anchored to the
 # validate: property key.
@@ -62,12 +72,14 @@ def main() -> int:
             for path in sorted(root.rglob("*.js")):
                 hits.extend(scan(path))
     else:
-        # Repo mode: scan the scenario registries. REQ-SC-01 hard-fails
-        # naming scenario + objective IDs (T-14/S46-04 armed).
-        for reg in REGISTRIES:
-            if not reg.is_file():
-                print(f"VALIDATOR SCAN: FAIL — registry not found: {reg}", file=sys.stderr)
-                return 1
+        # Repo mode: scan the scenario registries (aggregator + all split
+        # scenarios-*.js files). REQ-SC-01 hard-fails naming scenario + objective
+        # IDs (T-14/S46-04 armed).
+        registries = repo_registries()
+        if not registries:
+            print(f"VALIDATOR SCAN: FAIL — no scenario registries found under {VIEWS_DIR}", file=sys.stderr)
+            return 1
+        for reg in registries:
             hits.extend(scan(reg))
     if hits:
         print("VALIDATOR SCAN: FAIL — constant-true validators present (REQ-SC-01)")

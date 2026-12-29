@@ -37,7 +37,7 @@ completion or authorization. See requirement-tasks.jsonl for source hashes.
 
 ## SL-0002 (scenarios-next) — rtp-scenarios-next
 
-- **Disposition:** planning-only
+- **Disposition:** active
 - **Partition:** PT-0004 — scenario-renderers-remaining
 - **Requirements:** rtp-scenarios-next:REQ-SC-01, rtp-scenarios-next:REQ-SC-05
 - **Depends on:** none

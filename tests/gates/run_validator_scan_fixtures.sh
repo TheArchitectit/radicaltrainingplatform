@@ -31,4 +31,29 @@ else
     fail=1
 fi
 
+# Regression: split scenarios-*.js files must also be scanned in repo mode.
+python3 - <<'PY'
+import importlib.util, pathlib, sys, tempfile
+spec = importlib.util.spec_from_file_location("scan_sv", "scripts/scan-scenario-validators.py")
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+with tempfile.TemporaryDirectory() as td:
+    views = pathlib.Path(td) / "views"
+    views.mkdir()
+    (views / "scenarios.js").write_text("export const SCENARIOS = [];\n", encoding="utf-8")
+    (views / "scenarios-split.js").write_text(
+        "export const X = [{ id: 's-1', objectives: [{ id: 'obj-1', validate: () => true }] }];\n",
+        encoding="utf-8",
+    )
+    mod.VIEWS_DIR = views
+    regs = mod.repo_registries()
+    assert any(p.name == "scenarios-split.js" for p in regs), f"split file missed: {regs}"
+    hits = [h for r in regs for h in mod.scan(r)]
+    assert any("scenarios-split.js" in h and "s-1" in h and "obj-1" in h for h in hits), hits
+print("PASS: split scenarios-*.js regression caught constant-true validator")
+PY
+if [ $? -ne 0 ]; then
+    fail=1
+fi
+
 exit $fail

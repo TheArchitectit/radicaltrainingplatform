@@ -123,7 +123,7 @@
     {
       "change": "rtp-scenarios-next",
       "alias": "scenarios-next",
-      "disposition": "planning-only",
+      "disposition": "active",
       "integration": "main",
       "depends_on": [],
       "partitions": [
