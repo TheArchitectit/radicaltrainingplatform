@@ -2,7 +2,7 @@
 
 | Partition | Slice | Title | State | Holder | Job | Last activity (UTC) | Waiting on |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| PT-0001 | SL-0001 | nca-obj-3-2-and-beta-headings | proposed |  |  |  |  |
+| PT-0001 | SL-0001 | nca-obj-3-2-and-beta-headings | claimed | antigravity | nca-obj-3-2-and-beta-headings | 2026-12-29T21:12:05Z |  |
 | PT-0002 | SL-0001 | nca-provenance-and-lane-checks | proposed |  |  |  | owner-c02-provenance-policy, owner-redeye-activation |
 | PT-0003 | SL-0001 | nca-cheatsheet-remainder | proposed |  |  |  | owner-ahv-aos-guide-remainder |
 | PT-0004 | SL-0002 | scenario-renderers-remaining | proposed |  |  |  |  |
