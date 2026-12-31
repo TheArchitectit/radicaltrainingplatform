@@ -3,10 +3,12 @@
   "note": [
     "Host-project overlay of the DevGate scope baseline (.devgate/.guardrails/scope.json).",
     "Projects EXTEND via this overlay, never by editing the submodule baseline (overlay-not-fork).",
-    "RadicalTrainingPlatform build artifacts live in bin/ and obj/ \u2014 they are gitignored and must not be scanned as source.",
+    "RadicalTrainingPlatform build artifacts live in bin/ and obj/ — they are gitignored and must not be scanned as source.",
+    "This list replaces the baseline skip_dirs, so .devgate (the pinned submodule, skipped by the baseline) is repeated here. The runner keeps it in the workspace after jobs that check out submodules.",
     "The size gate must name every first-party source root; npm installs node_modules/ in the scan job, which is third-party."
   ],
   "skip_dirs": [
+    ".devgate",
     "bin",
     "obj",
     "node_modules"
