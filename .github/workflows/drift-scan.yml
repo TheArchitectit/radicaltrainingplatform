@@ -94,6 +94,14 @@ jobs:
           # "the scan found nothing".
           fetch-depth: 0
 
+      # The self-hosted runner image does not guarantee Node. The 2026-12-30 and
+      # 2026-12-31 scans stopped at `npm: command not found` before any gate ran,
+      # so provide it here rather than depend on the image.
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: "22"
+
       - name: Install the semantic scanner's parser (typescript@5)
         # ci-run-01: "WHEN the consumer has TS/JS files THEN the template
         # installs typescript@5 before the semantic arm" — without the
