@@ -6,6 +6,13 @@
 set -u
 cd "$(dirname "$0")/../.."
 
+# Without Node every fixture "fails" and the self-test "fails as required" for
+# the wrong reason, which is what CI showed when the runner image lost Node.
+if ! command -v node >/dev/null 2>&1; then
+    echo "FAIL: node is not on PATH; no web runtime fixture can run"
+    exit 1
+fi
+
 fail=0
 
 node tests/gates/web/_selftest-fails.mjs >/dev/null 2>&1

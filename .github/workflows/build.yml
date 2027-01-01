@@ -21,6 +21,13 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
+      # The runner image does not guarantee Node. Several gates below run .mjs
+      # fixtures, and without it they report failures that look like test bugs.
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: "22"
+
       - name: Test path portability gate (SPEC-22 CI-02)
         run: |
           # The plugin/errata tests failed only on Windows because they hardcoded
