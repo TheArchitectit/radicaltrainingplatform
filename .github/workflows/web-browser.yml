@@ -25,6 +25,8 @@ on:
       - 'tests/e2e/**'
       - 'tests/gates/**'
       - 'scripts/check-*.py'
+  # A fix to this workflow touches none of the paths above, so allow a manual run.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -44,6 +46,13 @@ jobs:
       #    browser launch on it.
       - name: Check import graph
         run: python3 scripts/check-imports.py --root RadicalTrainingPlatform.Web/js
+
+      # The self-hosted runner image does not guarantee Node; the 2027-01-01 run
+      # stopped at `node: command not found`.
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: "22"
 
       # 2. Open the exact artifact and drive it. Zero npm dependencies — it
       #    speaks CDP over Node's global WebSocket, and ubuntu-latest ships
